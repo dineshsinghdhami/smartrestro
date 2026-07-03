@@ -1,0 +1,49 @@
+{% extends "base_staff.html" %}
+{% block title %}Tables & QR{% endblock %}
+{% block content %}
+  <h1>Tables &amp; QR Codes</h1>
+  <p>Add a table, then print its QR code and stick it on that physical table.</p>
+
+  <div class="card" style="margin-bottom:24px;max-width:400px;">
+    <h3>Add a table</h3>
+    <form method="POST" action="{{ url_for('staff.tables_manage') }}" style="display:flex;gap:12px;align-items:end;">
+      <div style="flex:1;">
+        <label for="table_number">Table number</label>
+        <input type="number" id="table_number" name="table_number" min="1" required>
+      </div>
+      <button type="submit" class="btn">Add table</button>
+    </form>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));gap:16px;">
+    {% for table in tables %}
+      <div class="card" style="text-align:center;">
+        <div class="table-tag" style="margin:0 auto 12px;">T-{{ table.table_number }}</div>
+        <h3>Table {{ table.table_number }}</h3>
+        {% if table.status == 'available' %}
+          <span class="badge badge-available">available</span>
+        {% else %}
+          <span class="badge badge-occupied">occupied</span>
+        {% endif %}
+
+        <div style="margin:14px 0;">
+          <img src="{{ url_for('static', filename='qrcodes/table_' ~ table.id ~ '.png') }}"
+               alt="QR code for table {{ table.table_number }}"
+               style="width:140px;height:140px;border:1px solid var(--line);padding:6px;background:#fff;">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="{{ url_for('static', filename='qrcodes/table_' ~ table.id ~ '.png') }}" download class="btn btn-sm btn-outline">Download QR</a>
+          <form method="POST" action="{{ url_for('staff.regenerate_qr', table_id=table.id) }}">
+            <button type="submit" class="btn btn-sm btn-outline btn-block">Regenerate QR</button>
+          </form>
+          {% if table.status == 'occupied' %}
+            <form method="POST" action="{{ url_for('staff.free_table', table_id=table.id) }}" onsubmit="return confirm('Mark this table as available without billing? Use this only if it was occupied by mistake.');">
+              <button type="submit" class="btn btn-sm btn-danger btn-block">Force free table</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

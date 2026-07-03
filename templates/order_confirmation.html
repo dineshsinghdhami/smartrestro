@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Sent · SmartDine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-narrow" style="padding-top:80px;text-align:center;">
+    <div class="table-tag" style="margin:0 auto 18px;">T-{{ order.table_number }}</div>
+    <h1>Your order is with the kitchen</h1>
+    <p>Order #{{ order.id }} for Table {{ order.table_number }} has been sent.</p>
+
+    <div class="card" style="text-align:left;margin-top:24px;">
+      <div class="label" style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">Current status</div>
+      <span class="badge badge-pending" id="status-badge">{{ order.status }}</span>
+
+      <div id="timer-box" style="display:none;margin-top:18px;">
+        <div class="label" style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">Estimated remaining time</div>
+        <h2 id="timer-text" style="margin:0;">--:--</h2>
+        <p style="font-size:0.82rem;margin-top:6px;">Kitchen has shared this estimated preparation time.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:24px;font-size:0.85rem;">
+      Want to order more? Just tap the item buttons again from the menu — you can send another order anytime.
+    </p>
+    <a href="{{ url_for('customer.menu', table_id=order.table_id) }}" class="btn btn-outline">Back to menu</a>
+  </div>
+
+  <script>
+    const badge = document.getElementById("status-badge");
+    const timerBox = document.getElementById("timer-box");
+    const timerText = document.getElementById("timer-text");
+    let estimatedReadyAt = null;
+
+    function updateTimer() {
+      if (!estimatedReadyAt) return;
+      const end = new Date(estimatedReadyAt.replace(" ", "T") + "Z");
+      const diff = end.getTime() - Date.now();
+
+      timerBox.style.display = "block";
+
+      if (diff <= 0) {
+        timerText.textContent = "Almost ready";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      timerText.textContent = `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    async function pollStatus() {
+      try {
+        const res = await fetch("/order/{{ order.id }}/status");
+        const data = await res.json();
+        if (data.status) {
+          badge.textContent = data.status;
+          badge.className = "badge badge-" + data.status;
+        }
+        if (data.estimated_ready_at && data.status === "preparing") {
+          estimatedReadyAt = data.estimated_ready_at;
+          updateTimer();
+        }
+        if (["ready", "served", "completed"].includes(data.status)) {
+          estimatedReadyAt = null;
+          timerBox.style.display = "none";
+        }
+      } catch (e) { /* ignore, try again next tick */ }
+    }
+    pollStatus();
+    setInterval(pollStatus, 5000);
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

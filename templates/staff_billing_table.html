@@ -1,0 +1,41 @@
+{% extends "base_staff.html" %}
+{% block title %}Billing — Table {{ table.table_number }}{% endblock %}
+{% block content %}
+  <h1>Billing — Table {{ table.table_number }}</h1>
+
+  <div class="card" style="max-width:520px;">
+    <table class="data">
+      <thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for line in line_items %}
+          <tr>
+            <td>{{ line.name }}</td>
+            <td class="mono">{{ line.quantity }}</td>
+            <td class="mono">Rs. {{ "%.0f"|format(line.subtotal) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <form method="POST" style="margin-top:20px;">
+      <label for="coupon_code">Coupon code (optional)</label>
+      <div style="display:flex;gap:10px;">
+        <input type="text" id="coupon_code" name="coupon_code" value="{{ coupon_code }}" placeholder="e.g. WELCOME10">
+        <button type="submit" class="btn btn-outline" style="white-space:nowrap;">Apply</button>
+      </div>
+    </form>
+
+    <div class="cart-totals">
+      <div class="row"><span>Subtotal</span><span>Rs. {{ "%.0f"|format(subtotal) }}</span></div>
+      <div class="row"><span>Discount</span><span>− Rs. {{ "%.0f"|format(discount) }}</span></div>
+      <div class="row"><span>Tax (13%)</span><span>Rs. {{ "%.0f"|format(tax) }}</span></div>
+      <div class="row total"><span>Total</span><span>Rs. {{ "%.0f"|format(total) }}</span></div>
+    </div>
+
+    <form method="POST" style="margin-top:18px;" onsubmit="return confirm('Mark this bill as paid? This will free the table.');">
+      <input type="hidden" name="coupon_code" value="{{ coupon_code }}">
+      <input type="hidden" name="action" value="mark_paid">
+      <button type="submit" class="btn btn-block">Mark as paid</button>
+    </form>
+  </div>
+{% endblock %}

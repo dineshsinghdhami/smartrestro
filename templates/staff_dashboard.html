@@ -1,0 +1,30 @@
+{% extends "base_staff.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h1>Dashboard</h1>
+  <p>Quick overview of what's happening right now.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Active Orders</div>
+      <div class="value">{{ active_orders }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Occupied Tables</div>
+      <div class="value">{{ occupied_tables }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Today's Revenue</div>
+      <div class="value">Rs. {{ "%.0f"|format(today_revenue) }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Quick links</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-sm" href="{{ url_for('staff.orders') }}">View live orders</a>
+      <a class="btn btn-sm btn-outline" href="{{ url_for('staff.tables_manage') }}">Manage tables &amp; QR codes</a>
+      <a class="btn btn-sm btn-outline" href="{{ url_for('staff.billing_select') }}">Go to billing</a>
+    </div>
+  </div>
+{% endblock %}

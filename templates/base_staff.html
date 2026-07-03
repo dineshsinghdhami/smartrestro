@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Staff{% endblock %} · SmartDine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="staff-shell">
+    <aside class="staff-sidebar">
+      <a href="{{ url_for('staff.dashboard') }}" class="brand">SmartDine</a>
+      <nav>
+        <a href="{{ url_for('staff.dashboard') }}" class="{{ 'active' if request.endpoint == 'staff.dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('staff.orders') }}" class="{{ 'active' if request.endpoint == 'staff.orders' }}">Live Orders</a>
+        <a href="{{ url_for('staff.menu_manage') }}" class="{{ 'active' if request.endpoint == 'staff.menu_manage' }}">Menu</a>
+        <a href="{{ url_for('staff.tables_manage') }}" class="{{ 'active' if request.endpoint == 'staff.tables_manage' }}">Tables &amp; QR</a>
+        <a href="{{ url_for('staff.coupons_manage') }}" class="{{ 'active' if request.endpoint == 'staff.coupons_manage' }}">Coupons</a>
+        <a href="{{ url_for('staff.billing_select') }}" class="{{ 'active' if request.endpoint in ['staff.billing_select','staff.billing_table'] }}">Billing</a>
+        <a href="{{ url_for('staff.reports') }}" class="{{ 'active' if request.endpoint == 'staff.reports' }}">Reports</a>
+      </nav>
+      <div class="logout">
+        <span style="font-size:0.8rem;color:#cfd6cf;">Signed in as {{ session.get('staff_username') }}</span><br>
+        <a href="{{ url_for('auth.logout') }}">Log out</a>
+      </div>
+    </aside>
+
+    <main class="staff-main">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for m in messages %}
+            <div class="flash">{{ m }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

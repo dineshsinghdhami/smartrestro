@@ -1,0 +1,13 @@
+{% extends "base_staff.html" %}
+{% block title %}Live Orders{% endblock %}
+{% block content %}
+  <h1>Live Orders</h1>
+  <p>This list refreshes automatically every few seconds.</p>
+
+  <div class="orders-board" id="orders-board">
+    <p>Loading orders...</p>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

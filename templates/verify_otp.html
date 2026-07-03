@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP · SmartDine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-narrow" style="padding-top:80px;">
+    <div style="text-align:center;margin-bottom:24px;">
+      <a href="{{ url_for('landing') }}" style="font-family:var(--font-display);font-size:1.4rem;text-decoration:none;color:var(--text);">SmartDine</a>
+    </div>
+
+    <div class="card">
+      <h2>Enter OTP</h2>
+      <p>We sent a 6-digit OTP to <b>{{ email }}</b>.</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <label for="otp">OTP code</label>
+        <input type="text" id="otp" name="otp" maxlength="6" required autofocus placeholder="Enter 6-digit OTP">
+
+        <button type="submit" class="btn btn-block">
+          {% if purpose == 'reset' %}Verify OTP{% else %}Verify and create account{% endif %}
+        </button>
+      </form>
+
+      <p style="margin-top:16px;font-size:0.85rem;">
+        {% if purpose == 'reset' %}
+          Wrong email? <a href="{{ url_for('auth.forgot_password') }}">Try again</a>.
+        {% else %}
+          Wrong details? <a href="{{ url_for('auth.register') }}">Register again</a>.
+        {% endif %}
+      </p>
+    </div>
+  </div>
+</body>
+</html>

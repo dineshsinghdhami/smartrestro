@@ -1,0 +1,20 @@
+{% extends "base_staff.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+  <h1>Billing</h1>
+  <p>Select an occupied table to prepare its bill.</p>
+
+  {% if not tables %}
+    <div class="card"><p style="margin:0;">No occupied tables right now.</p></div>
+  {% else %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:16px;">
+      {% for table in tables %}
+        <a href="{{ url_for('staff.billing_table', table_id=table.id) }}" class="card" style="text-align:center;text-decoration:none;color:inherit;">
+          <div class="table-tag" style="margin:0 auto 10px;">T-{{ table.table_number }}</div>
+          <h3 style="margin:0;">Table {{ table.table_number }}</h3>
+          <span class="badge badge-occupied">occupied</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

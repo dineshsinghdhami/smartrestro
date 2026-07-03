@@ -1,0 +1,40 @@
+{% extends "base_staff.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+  <h1>Reports</h1>
+  <p>A simple revenue snapshot — enough for a defense demo, easy to extend later.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Today's Revenue</div>
+      <div class="value">Rs. {{ "%.0f"|format(today.t) }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Bills Today</div>
+      <div class="value">{{ today.c }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">This Month</div>
+      <div class="value">Rs. {{ "%.0f"|format(month.t) }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Recent paid bills</h3>
+    <table class="data">
+      <thead><tr><th>Bill #</th><th>Table</th><th>Total</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for b in recent_bills %}
+          <tr>
+            <td class="mono">#{{ b.id }}</td>
+            <td>Table {{ b.table_number }}</td>
+            <td class="mono">Rs. {{ "%.0f"|format(b.total) }}</td>
+            <td class="mono">{{ b.created_at }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No paid bills yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

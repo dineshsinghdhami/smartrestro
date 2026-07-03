@@ -1,0 +1,81 @@
+{% extends "base_staff.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+  <h1>Menu</h1>
+  <p>Add items, group them by category, and toggle availability.</p>
+
+  <div class="card" style="margin-bottom:24px;">
+    <h3>Add a menu item</h3>
+    <form method="POST" action="{{ url_for('staff.menu_manage') }}" style="display:grid;grid-template-columns:2fr 1fr 1.5fr auto;gap:12px;align-items:end;">
+      <div>
+        <label for="name">Item name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="price">Price (Rs.)</label>
+        <input type="number" id="price" name="price" step="0.01" min="0" required>
+      </div>
+      <div>
+        <label for="category_id">Category</label>
+        <select id="category_id" name="category_id" required>
+          {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <button type="submit" class="btn">Add item</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <h3>Add a category</h3>
+    <form method="POST" action="{{ url_for('staff.category_add') }}" style="display:flex;gap:12px;align-items:end;">
+      <div style="flex:1;">
+        <label for="cat-name">Category name</label>
+        <input type="text" id="cat-name" name="name" required>
+      </div>
+      <button type="submit" class="btn btn-outline">Add category</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>All items</h3>
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category_name or "—" }}</td>
+            <td class="mono">Rs. {{ "%.0f"|format(item.price) }}</td>
+            <td>
+              {% if item.is_available %}
+                <span class="badge badge-ready">available</span>
+              {% else %}
+                <span class="badge badge-served">hidden</span>
+              {% endif %}
+            </td>
+            <td style="white-space:nowrap;">
+              <form method="POST" action="{{ url_for('staff.menu_toggle', item_id=item.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-outline">Toggle</button>
+              </form>
+              <form method="POST" action="{{ url_for('staff.menu_delete', item_id=item.id) }}" style="display:inline;" onsubmit="return confirm('Delete this item?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
