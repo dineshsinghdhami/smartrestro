@@ -1,4 +1,4 @@
-# SmartDine - Restaurant Management System
+# # SmartDine - Restaurant Management System
 
 A QR-based restaurant ordering and management system built with Flask and SQLite. Customers can scan a table QR code, browse the menu, place orders, and track their status, while staff can manage restaurant operations from a dashboard.
 
@@ -89,7 +89,7 @@ Pending → Preparing → Ready → Served
 
 ---
 
-## License
+## # License
 
 This project is free to use for personal and educational purposes.
 
