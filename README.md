@@ -66,7 +66,7 @@ smartrestro/
 ## # Installation
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/dineshsinghdhami/smartrestro.git
 cd smartrestro
 
 pip install -r requirements.txt
