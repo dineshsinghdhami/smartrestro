@@ -3,41 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Table &amp; Tray — QR Ordering for Restaurants</title>
+  <title>SmartDine</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <div class="hero">
-    <div class="table-tag">TBL·03</div>
-    <h1>Scan the table. See the menu. Order without waiting for a waiter.</h1>
+  <section class="hero">
+    <div class="table-tag">SD</div>
+    <h1>SmartDine</h1>
     <p class="sub">
-      A simple QR-based ordering system built for small restaurants — no app to
-      download, no account for customers, just a scan and a tap.
+      QR ordering and billing for table service. Customers order from their phone,
+      the kitchen sees it instantly, and the counter closes the table with one bill.
     </p>
     <div class="hero-actions">
       <a href="{{ url_for('auth.login') }}" class="btn">Staff Login</a>
       <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Create Staff Account</a>
     </div>
-  </div>
+  </section>
 
-  <div class="page" style="max-width:820px;">
-    <div class="stat-row" style="grid-template-columns:repeat(3,1fr);">
-      <div class="stat-card">
-        <div class="label">Step 1</div>
-        <h3>Scan the table QR</h3>
-        <p style="font-size:0.88rem;">Every table has its own code — scanning it opens the menu with the table already selected.</p>
-      </div>
-      <div class="stat-card">
-        <div class="label">Step 2</div>
-        <h3>Add items to cart</h3>
-        <p style="font-size:0.88rem;">Browse by category, adjust quantities, apply a coupon, and send the order.</p>
-      </div>
-      <div class="stat-card">
-        <div class="label">Step 3</div>
-        <h3>Kitchen &amp; billing take over</h3>
-        <p style="font-size:0.88rem;">Staff track status live and generate the bill when the table is ready to pay.</p>
-      </div>
-    </div>
-  </div>
+  <main class="page-narrow">
+    <p class="muted" style="text-align:center;">
+      Customers reach the menu by scanning the QR code printed on their table —
+      there is no separate customer login on this page.
+    </p>
+  </main>
 </body>
 </html>

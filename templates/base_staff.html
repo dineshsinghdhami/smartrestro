@@ -11,16 +11,16 @@
     <aside class="staff-sidebar">
       <a href="{{ url_for('staff.dashboard') }}" class="brand">SmartDine</a>
       <nav>
-        <a href="{{ url_for('staff.dashboard') }}" class="{{ 'active' if request.endpoint == 'staff.dashboard' }}">Dashboard</a>
-        <a href="{{ url_for('staff.orders') }}" class="{{ 'active' if request.endpoint == 'staff.orders' }}">Live Orders</a>
+        <a href="{{ url_for('staff.dashboard') }}" class="{{ 'active' if request.endpoint == 'staff.dashboard' }}">Overview</a>
+        <a href="{{ url_for('staff.orders') }}" class="{{ 'active' if request.endpoint == 'staff.orders' }}">Orders</a>
         <a href="{{ url_for('staff.menu_manage') }}" class="{{ 'active' if request.endpoint == 'staff.menu_manage' }}">Menu</a>
-        <a href="{{ url_for('staff.tables_manage') }}" class="{{ 'active' if request.endpoint == 'staff.tables_manage' }}">Tables &amp; QR</a>
+        <a href="{{ url_for('staff.tables_manage') }}" class="{{ 'active' if request.endpoint == 'staff.tables_manage' }}">Tables</a>
         <a href="{{ url_for('staff.coupons_manage') }}" class="{{ 'active' if request.endpoint == 'staff.coupons_manage' }}">Coupons</a>
         <a href="{{ url_for('staff.billing_select') }}" class="{{ 'active' if request.endpoint in ['staff.billing_select','staff.billing_table'] }}">Billing</a>
         <a href="{{ url_for('staff.reports') }}" class="{{ 'active' if request.endpoint == 'staff.reports' }}">Reports</a>
       </nav>
       <div class="logout">
-        <span style="font-size:0.8rem;color:#cfd6cf;">Signed in as {{ session.get('staff_username') }}</span><br>
+        <span style="font-size:0.8rem;color:#cfd6cf;">{{ session.get('staff_username') or 'Staff' }}</span><br>
         <a href="{{ url_for('auth.logout') }}">Log out</a>
       </div>
     </aside>

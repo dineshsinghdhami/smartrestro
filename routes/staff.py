@@ -38,31 +38,26 @@ def send_order_status_email(to_email, order_id, table_number, status, estimated_
         "pending": {
             "color": "#6b7280",
             "bg": "#f3f4f6",
-            "icon": "📌",
             "msg": "Your order has been received and is waiting for confirmation.",
         },
         "preparing": {
             "color": "#ea580c",
             "bg": "#ffedd5",
-            "icon": "👨‍🍳",
-            "msg": "Our chef is preparing your food with care.",
+            "msg": "The kitchen has started preparing your order.",
         },
         "ready": {
             "color": "#16a34a",
             "bg": "#dcfce7",
-            "icon": "🎉",
-            "msg": "Great news! Your order is ready to be served.",
+            "msg": "Your order is ready to be served.",
         },
         "served": {
             "color": "#2563eb",
             "bg": "#dbeafe",
-            "icon": "🍽",
-            "msg": "Your food has been served. Enjoy your meal!",
+            "msg": "Your order has been served.",
         },
         "completed": {
             "color": "#7c3aed",
             "bg": "#ede9fe",
-            "icon": "✅",
             "msg": "Your order has been completed. Thank you for dining with us.",
         },
     }
@@ -70,7 +65,6 @@ def send_order_status_email(to_email, order_id, table_number, status, estimated_
     design = status_design.get(status, status_design["pending"])
     status_color = design["color"]
     status_bg = design["bg"]
-    status_icon = design["icon"]
     status_message = design["msg"]
 
     estimated_html = ""
@@ -78,9 +72,9 @@ def send_order_status_email(to_email, order_id, table_number, status, estimated_
 
     if estimated_minutes:
         estimated_html = f"""
-        <div style="margin-top:18px;padding:14px;background:#fff7ed;border-radius:12px;border:1px solid #fed7aa;">
-            <strong style="color:#c2410c;">Estimated Time</strong><br>
-            <span style="font-size:22px;font-weight:700;color:#ea580c;">About {estimated_minutes} minutes</span>
+        <div style="margin-top:18px;padding:14px;background:#f9fafb;border:1px solid #e5e7eb;">
+            <strong style="color:#374151;">Estimated time</strong><br>
+            <span style="font-size:20px;font-weight:700;color:#111827;">About {estimated_minutes} minutes</span>
         </div>
         """
         estimated_text = f"\nEstimated time: about {estimated_minutes} minutes."
@@ -103,46 +97,35 @@ SmartDine
     <!DOCTYPE html>
     <html>
     <body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,sans-serif;">
-        <div style="max-width:620px;margin:30px auto;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);">
-            <div style="background:linear-gradient(135deg,#16a34a,#22c55e);padding:28px;text-align:center;color:white;">
-                <h1 style="margin:0;font-size:28px;">🍽 SmartDine</h1>
-                <p style="margin:8px 0 0;font-size:15px;">SmartDine Order Update</p>
+        <div style="max-width:600px;margin:30px auto;background:#ffffff;border:1px solid #e5e7eb;">
+            <div style="background:#111827;padding:22px 28px;color:#fff;">
+                <h1 style="margin:0;font-size:20px;">SmartDine</h1>
+                <p style="margin:4px 0 0;font-size:13px;color:#9ca3af;">Order update</p>
             </div>
 
-            <div style="padding:30px;">
-                <div style="text-align:center;margin-bottom:20px;">
-                    <div style="font-size:46px;">{status_icon}</div>
-                    <h2 style="margin:10px 0 8px;color:#111827;">Your order is now {status_text}</h2>
-                    <p style="color:#4b5563;font-size:15px;line-height:1.6;margin:0;">
-                        Hello, your order status has been updated by our restaurant staff.
-                    </p>
-                </div>
+            <div style="padding:28px;">
+                <h2 style="margin:0 0 8px;color:#111827;font-size:18px;">Order #{order_id} is now {status_text}</h2>
+                <p style="color:#4b5563;font-size:14px;line-height:1.6;margin:0 0 20px;">
+                    {status_message}
+                </p>
 
-                <div style="margin-top:22px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:18px;">
-                    <p style="margin:0 0 10px;color:#374151;"><strong>Order ID:</strong> #{order_id}</p>
-                    <p style="margin:0 0 10px;color:#374151;"><strong>Table Number:</strong> {table_number}</p>
-                    <p style="margin:0;color:#374151;"><strong>Current Status:</strong>
-                        <span style="display:inline-block;background:{status_bg};color:{status_color};padding:6px 12px;border-radius:999px;font-weight:700;">
-                            {status_text}
-                        </span>
-                    </p>
-                </div>
-
-                <div style="margin-top:20px;padding:16px;border-left:4px solid {status_color};background:{status_bg};border-radius:10px;">
-                    <p style="margin:0;font-size:15px;font-weight:600;color:{status_color};">
-                        {status_icon} {status_message}
+                <div style="border:1px solid #e5e7eb;padding:16px 18px;">
+                    <p style="margin:0 0 8px;color:#374151;font-size:14px;"><strong>Order ID:</strong> #{order_id}</p>
+                    <p style="margin:0 0 8px;color:#374151;font-size:14px;"><strong>Table:</strong> {table_number}</p>
+                    <p style="margin:0;color:#374151;font-size:14px;"><strong>Status:</strong>
+                        <span style="color:{status_color};font-weight:700;">{status_text}</span>
                     </p>
                 </div>
 
                 {estimated_html}
 
-                <p style="margin-top:24px;color:#4b5563;font-size:14px;">
-                    Thank you for ordering with us. We are happy to serve you.
+                <p style="margin-top:22px;color:#6b7280;font-size:13px;">
+                    Thank you for ordering with us.
                 </p>
             </div>
 
-            <div style="background:#111827;color:#d1d5db;text-align:center;padding:16px;font-size:13px;">
-                © SmartDine | SmartDine
+            <div style="background:#f9fafb;color:#9ca3af;text-align:center;padding:14px;font-size:12px;border-top:1px solid #e5e7eb;">
+                SmartDine
             </div>
         </div>
     </body>
@@ -200,50 +183,48 @@ SmartDine
     <!DOCTYPE html>
     <html>
     <body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,sans-serif;">
-        <div style="max-width:620px;margin:30px auto;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);">
-            <div style="background:linear-gradient(135deg,#059669,#10b981);padding:28px;text-align:center;color:white;">
-                <h1 style="margin:0;font-size:28px;">✅ Payment Successful</h1>
-                <p style="margin:8px 0 0;font-size:15px;">SmartDine Bill Receipt</p>
+        <div style="max-width:600px;margin:30px auto;background:#ffffff;border:1px solid #e5e7eb;">
+            <div style="background:#111827;padding:22px 28px;color:#fff;">
+                <h1 style="margin:0;font-size:20px;">SmartDine</h1>
+                <p style="margin:4px 0 0;font-size:13px;color:#9ca3af;">Bill receipt</p>
             </div>
 
-            <div style="padding:30px;">
-                <h2 style="margin:0 0 12px;color:#111827;">Thank you for your payment!</h2>
-                <p style="color:#4b5563;font-size:15px;">
+            <div style="padding:28px;">
+                <h2 style="margin:0 0 8px;color:#111827;font-size:18px;">Payment received</h2>
+                <p style="color:#4b5563;font-size:14px;margin:0 0 20px;">
                     Your bill has been marked as paid by our staff.
                 </p>
 
-                <div style="margin-top:22px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:18px;">
-                    <p style="margin:0 0 10px;color:#374151;"><strong>Bill ID:</strong> #{bill_id}</p>
-                    <p style="margin:0 0 10px;color:#374151;"><strong>Table Number:</strong> {table_number}</p>
-                    <p style="margin:0;color:#374151;"><strong>Status:</strong>
-                        <span style="display:inline-block;background:#dcfce7;color:#166534;padding:6px 12px;border-radius:999px;font-weight:700;">
-                            Paid
-                        </span>
+                <div style="border:1px solid #e5e7eb;padding:16px 18px;">
+                    <p style="margin:0 0 8px;color:#374151;font-size:14px;"><strong>Bill ID:</strong> #{bill_id}</p>
+                    <p style="margin:0 0 8px;color:#374151;font-size:14px;"><strong>Table:</strong> {table_number}</p>
+                    <p style="margin:0;color:#374151;font-size:14px;"><strong>Status:</strong>
+                        <span style="color:#16a34a;font-weight:700;">Paid</span>
                     </p>
                 </div>
 
-                <div style="margin-top:20px;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;">
-                    <div style="padding:14px 18px;background:#f9fafb;color:#111827;font-weight:700;">
-                        Payment Summary
+                <div style="margin-top:18px;border:1px solid #e5e7eb;">
+                    <div style="padding:12px 18px;background:#f9fafb;color:#111827;font-weight:700;font-size:14px;border-bottom:1px solid #e5e7eb;">
+                        Payment summary
                     </div>
-                    <div style="padding:18px;">
-                        <p style="margin:0 0 10px;color:#374151;">Subtotal: <strong>Rs. {subtotal:.2f}</strong></p>
-                        <p style="margin:0 0 10px;color:#374151;">Discount: <strong>Rs. {discount:.2f}</strong></p>
-                        <p style="margin:0 0 10px;color:#374151;">VAT: <strong>Rs. {tax:.2f}</strong></p>
-                        <hr style="border:none;border-top:1px solid #e5e7eb;margin:14px 0;">
-                        <p style="margin:0;color:#16a34a;font-size:22px;font-weight:800;">
-                            Total Paid: Rs. {total:.2f}
+                    <div style="padding:16px 18px;">
+                        <p style="margin:0 0 8px;color:#374151;font-size:14px;">Subtotal: <strong>Rs. {subtotal:.2f}</strong></p>
+                        <p style="margin:0 0 8px;color:#374151;font-size:14px;">Discount: <strong>Rs. {discount:.2f}</strong></p>
+                        <p style="margin:0 0 8px;color:#374151;font-size:14px;">VAT: <strong>Rs. {tax:.2f}</strong></p>
+                        <hr style="border:none;border-top:1px solid #e5e7eb;margin:12px 0;">
+                        <p style="margin:0;color:#111827;font-size:18px;font-weight:700;">
+                            Total paid: Rs. {total:.2f}
                         </p>
                     </div>
                 </div>
 
-                <p style="margin-top:24px;color:#4b5563;font-size:14px;">
-                    We hope you enjoyed your meal. Please visit us again.
+                <p style="margin-top:22px;color:#6b7280;font-size:13px;">
+                    Thank you for dining with us.
                 </p>
             </div>
 
-            <div style="background:#111827;color:#d1d5db;text-align:center;padding:16px;font-size:13px;">
-                © SmartDine | SmartDine
+            <div style="background:#f9fafb;color:#9ca3af;text-align:center;padding:14px;font-size:12px;border-top:1px solid #e5e7eb;">
+                SmartDine
             </div>
         </div>
     </body>
